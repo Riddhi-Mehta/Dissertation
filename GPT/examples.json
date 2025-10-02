@@ -1,0 +1,26 @@
+{
+  "example_1": {
+    "factors": "feeling hopeless, crying all day, can't sleep",
+    "title": "I’m not okay lately.",
+    "label": "indicator",
+    "explanation": "Signs of emotional distress without suicidal ideation."
+  },
+  "example_2": {
+    "factors": "thinking about ending it, not wanting to wake up",
+    "title": "Tired of living",
+    "label": "ideation",
+    "explanation": "Suicidal thoughts without plan/behavior."
+  },
+  "example_3": {
+    "factors": "bought pills, wrote a note, planning to do it this weekend",
+    "title": "I might go through with it",
+    "label": "behavior",
+    "explanation": "Planning/behavior but no attempt yet."
+  },
+  "example_4": {
+    "factors": "tried to hang myself, woke up in the hospital",
+    "title": "They found me in time",
+    "label": "attempt",
+    "explanation": "Describes a suicide attempt."
+  }
+}

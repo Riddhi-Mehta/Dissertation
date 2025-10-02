@@ -1,0 +1,41 @@
+import pandas as pd
+from sklearn.metrics import classification_report, confusion_matrix, accuracy_score
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Load predictions
+df = pd.read_csv("../GPT/gpt4_fewshots_and_COT-try.csv")
+
+# Clean label strings (remove whitespace, lowercase, etc.)
+df["true_label"] = df["true_label"].str.strip().str.lower()
+df["predicted_label"] = df["predicted_label"].str.strip().str.lower()
+
+# Remove rows where prediction errored out
+df = df[df["predicted_label"] != "error"]
+
+# Print dataset summary
+print("Total predictions made:", len(df))
+print("Class distribution in true labels:\n", df["true_label"].value_counts())
+print("Class distribution in predicted labels:\n", df["predicted_label"].value_counts())
+
+# Accuracy
+accuracy = accuracy_score(df["true_label"], df["predicted_label"])
+print(f"\n Overall Accuracy: {accuracy:.4f}")
+
+# Precision, Recall, F1
+print("\n Classification Report:")
+print(classification_report(df["true_label"], df["predicted_label"], digits=4))
+
+# Confusion matrix
+conf_matrix = confusion_matrix(df["true_label"], df["predicted_label"], labels=["indicator", "ideation", "behavior", "attempt"])
+
+# Plot confusion matrix
+plt.figure(figsize=(8, 6))
+sns.heatmap(conf_matrix, annot=True, fmt="d", cmap="Blues",
+            xticklabels=["indicator", "ideation", "behavior", "attempt"],
+            yticklabels=["indicator", "ideation", "behavior", "attempt"])
+plt.title("Confusion Matrix")
+plt.xlabel("Predicted Label")
+plt.ylabel("True Label")
+plt.tight_layout()
+plt.show()
