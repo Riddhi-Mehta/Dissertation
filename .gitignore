@@ -1,0 +1,2 @@
+transformer-checkpoint/electra/*.safetensors
+transformer-checkpoint/electra/*.bin
