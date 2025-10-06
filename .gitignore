@@ -1,3 +1,4 @@
 transformer-checkpoint/electra/*.safetensors
 transformer-checkpoint/electra/*.bin
 transformer-checkpoint/electra/pytorch_model.safetensors
+transformer-checkpoint/electra/model.safetensors
